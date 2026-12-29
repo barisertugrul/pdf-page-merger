@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kullanım Kılavuzu – PDF Sayfa Birleştirici</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="guide">
+  <p><a href="index.html">← Uygulamaya dön</a></p>
+  <h1>Kullanım Kılavuzu</h1>
+  <p>PDF Sayfa Birleştirici, tek ve çift sayfaları iki ayrı PDF olarak taranmış bir belgeyi doğru sırayla tek PDF'te toplar.</p>
+
+  <h2>Başlamadan önce</h2>
+  <ul>
+    <li>Kurulum ve internet gerekmez. <code>index.html</code> dosyasını çift tıklayarak aç.</li>
+    <li>Uygulama klasörünü taşıyacaksan bütün olarak taşı. <code>index.html</code> tek başına çalışmaz.</li>
+    <li>PDF'ler bilgisayarından çıkmaz, kaynak dosyalar değişmez.</li>
+  </ul>
+
+  <h2>Adım adım birleştirme</h2>
+  <ol>
+    <li>1, 3, 5… sayfalarını içeren PDF'i <strong>Tek sayfalar</strong> yuvasına sürükle. İstersen yuvaya tıklayıp dosyayı seç.</li>
+    <li>2, 4, 6… sayfalarını içeren PDF'i <strong>Çift sayfalar</strong> yuvasına aynı şekilde ekle.</li>
+    <li><strong>Yeni sıra</strong> bölümündeki küçük resimleri kontrol et. Her resmin altında yeni sayfa numarası ve sayfanın geldiği dosya yazar.</li>
+    <li>Gerekirse <strong>Dosya adı</strong> alanını değiştir.</li>
+    <li><strong>Birleştir ve indir</strong> düğmesine bas. PDF, tarayıcının indirme klasörüne kaydedilir.</li>
+  </ol>
+  <img src="docs/screenshot.png" alt="İki dosya eklenmiş uygulama: üstte tek ve çift sayfa yuvaları, altta dosya adı ve sayfaların yeni sırası">
+  <p>Belgenin kapağı varsa ilk taranan sayfa odur. Kapağı içeren dosya, üzerinde çift numaralar yazsa bile <strong>Tek sayfalar</strong> yuvasına konur.</p>
+
+  <h2>Seçenekler</h2>
+  <dl>
+    <dt>Ters sırada tarandı</dt>
+    <dd>Ön yüzleri tarayıp desteyi olduğu gibi çevirdiysen arka yüzler sondan başa taranır. Böyle bir dosyanın altındaki kutuyu işaretle. Genellikle yalnızca çift sayfalar için gerekir.</dd>
+    <dt>Yer değiştir</dt>
+    <dd>Dosyaları yanlış yuvalara koyduysan ikisinin yerini değiştirir.</dd>
+    <dt>Kaldır</dt>
+    <dd>Dosyayı yuvadan çıkarır, bilgisayarından silmez.</dd>
+    <dt>Sondaki boş sayfayı çıkar</dt>
+    <dd>Son yaprağın arkası boşsa o sayfayı sonuca eklemez. Çıkarılacak sayfa önizlemede soluk ve numarası üstü çizili görünür. Son sayfada içerik varsa sayfa yerinde kalır.</dd>
+  </dl>
+
+  <h2>Uyarılar ve çözümleri</h2>
+  <dl>
+    <dt>“Sayfa sayıları uyuşmuyor”</dt>
+    <dd>İki dosyanın sayfa sayısı eşit olmalı veya tek sayfalar bir fazla olmalı. Taramada atlanan veya iki kez taranan sayfa olup olmadığına bak. <strong>Yine de birleştir</strong> dersen kalan sayfalar sona eklenir.</dd>
+    <dt>“İki yuvada da aynı dosya var”</dt>
+    <dd>Yuvalardan birine doğru dosyayı sürükle, eskisinin yerini alır.</dd>
+    <dt>“Bu PDF şifreli”</dt>
+    <dd>PDF'in korumasını kaldırıp dosyayı yeniden ekle.</dd>
+    <dt>“Bu PDF bozuk görünüyor” veya “Bu dosya bir PDF değil”</dt>
+    <dd>Dosyanın başka bir programda açıldığını kontrol et, gerekirse yeniden tara.</dd>
+    <dt>“Önizleme yok”</dt>
+    <dd>Sayfanın küçük resmi çizilemedi. Birleştirme yine de çalışabilir, sonucu açıp kontrol et.</dd>
+  </dl>
+
+  <h2>Sık sorulanlar</h2>
+  <dl>
+    <dt>Tarama kalitesi düşer mi?</dt>
+    <dd>Hayır. Sayfalar yeniden sıkıştırılmadan kopyalanır.</dd>
+    <dt>Yer imleri ve form alanları korunur mu?</dt>
+    <dd>Hayır, bunlar sonuca aktarılmaz.</dd>
+    <dt>Dosyanın adına neden “(1)” eklendi?</dt>
+    <dd>İndirme klasöründe aynı adda bir dosya vardır. Tarayıcı eskisinin üzerine yazmamak için numara ekler.</dd>
+  </dl>
+</main>
+</body>
+</html>

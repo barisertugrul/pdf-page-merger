@@ -66,3 +66,11 @@ button:disabled { opacity: .5; cursor: default; }
   .slots { grid-template-columns: 1fr; }
   #swap { justify-self: center; }
 }
+
+a { color: var(--odd); }
+.guide { max-width: 760px; }
+.guide h2 { margin: 32px 0 8px; }
+.guide li { margin: 6px 0; }
+.guide dt { margin-top: 14px; font-weight: 600; }
+.guide dd { margin: 2px 0 0; }
+.guide img { display: block; width: 100%; height: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 6px; }

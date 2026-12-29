@@ -10,6 +10,10 @@ Tek ve çift sayfaları ayrı ayrı taranmış bir belgeyi doğru sırayla tek P
 
 Kurulum ve internet gerekmez. Dosyalar bilgisayardan çıkmaz.
 
+Ayrıntılı anlatım: `guide.html` (uygulamanın üst kısmından da açılır).
+
+![Ekran görüntüsü](docs/screenshot.png)
+
 - **Ters sırada tarandı:** Deste çevrilip arka yüzler sondan başa tarandıysa işaretle.
 - **Sondaki boş sayfayı çıkar:** Son sayfa gerçekten boşsa çıkarır.
 - **Yer değiştir:** Dosyalar yanlış yuvalara konduysa düzeltir.
