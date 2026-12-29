@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Files never leave the computer: all network connections are blocked. -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
+<title>PDF Sayfa Birleştirici</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>PDF Sayfa Birleştirici</h1>
+    <p>Tek ve çift sayfaları ayrı taranmış belgeyi sıraya dizip tek PDF yapar. Dosyalar bilgisayarından çıkmaz.</p>
+  </header>
+
+  <div class="slots">
+    <section class="slot" data-slot="odd" aria-labelledby="odd-title">
+      <h2 id="odd-title">Tek sayfalar <small>1, 3, 5…</small></h2>
+      <label class="drop">
+        <input type="file" accept=".pdf,application/pdf" aria-labelledby="odd-title">
+        <span class="file-name">PDF'i buraya bırak veya seç</span>
+        <span class="file-info"></span>
+      </label>
+      <div class="slot-tools">
+        <label><input type="checkbox" class="reverse"> Ters sırada tarandı</label>
+        <button type="button" class="remove" hidden>Kaldır</button>
+      </div>
+    </section>
+
+    <button type="button" id="swap" title="Tek ve çift dosyaların yerini değiştir">⇄ <span>Yer değiştir</span></button>
+
+    <section class="slot" data-slot="even" aria-labelledby="even-title">
+      <h2 id="even-title">Çift sayfalar <small>2, 4, 6…</small></h2>
+      <label class="drop">
+        <input type="file" accept=".pdf,application/pdf" aria-labelledby="even-title">
+        <span class="file-name">PDF'i buraya bırak veya seç</span>
+        <span class="file-info"></span>
+      </label>
+      <div class="slot-tools">
+        <label><input type="checkbox" class="reverse"> Ters sırada tarandı</label>
+        <button type="button" class="remove" hidden>Kaldır</button>
+      </div>
+    </section>
+  </div>
+
+  <section id="output" hidden>
+    <p id="warning" role="alert" hidden></p>
+    <div class="actions">
+      <label class="name">Dosya adı
+        <span><input type="text" id="name" spellcheck="false" autocomplete="off">.pdf</span>
+      </label>
+      <label><input type="checkbox" id="trim"> Sondaki boş sayfayı çıkar</label>
+      <button type="button" id="merge">Birleştir ve indir</button>
+    </div>
+    <p id="status" role="status"></p>
+    <h2>Yeni sıra</h2>
+    <ol id="preview"></ol>
+  </section>
+</main>
+<!-- Classic scripts: browsers refuse ES modules and workers on file:// pages. -->
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/pdf.worker.min.js"></script>
+<script src="merge.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
