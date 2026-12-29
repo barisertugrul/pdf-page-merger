@@ -14,18 +14,27 @@
 
   <h2>Başlamadan önce</h2>
   <ul>
+    <!--zip-only-->
+    <li>ZIP olarak indirdiysen önce sağ tıklayıp <strong>Tümünü ayıkla</strong> ile bir klasöre çıkar. ZIP'in içinden açılırsa uygulama çalışmaz.</li>
     <li>Kurulum ve internet gerekmez. <code>index.html</code> dosyasını çift tıklayarak aç.</li>
     <li>Uygulama klasörünü taşıyacaksan bütün olarak taşı. <code>index.html</code> tek başına çalışmaz.</li>
+    <!--/zip-only-->
+    <!--site-only
+    <li>Uygulama doğrudan tarayıcıda çalışır, üyelik veya kurulum gerekmez.</li>
+    <li>İnternetsiz kullanmak istersen <a href="{{zipUrl}}" download>ZIP olarak indir</a>. Bu kılavuz ZIP'in içinde de var.</li>
+    site-only-->
     <li>PDF'ler bilgisayarından çıkmaz, kaynak dosyalar değişmez.</li>
   </ul>
 
   <h2>Adım adım birleştirme</h2>
+  <p>Uygulamanın üst kısmı sıradaki adımı gösterir. Bütün adımlar şöyle:</p>
   <ol>
     <li>1, 3, 5… sayfalarını içeren PDF'i <strong>Tek sayfalar</strong> yuvasına sürükle. İstersen yuvaya tıklayıp dosyayı seç.</li>
     <li>2, 4, 6… sayfalarını içeren PDF'i <strong>Çift sayfalar</strong> yuvasına aynı şekilde ekle.</li>
     <li><strong>Yeni sıra</strong> bölümündeki küçük resimleri kontrol et. Her resmin altında yeni sayfa numarası ve sayfanın geldiği dosya yazar.</li>
     <li>Gerekirse <strong>Dosya adı</strong> alanını değiştir.</li>
     <li><strong>Birleştir ve indir</strong> düğmesine bas. PDF, tarayıcının indirme klasörüne kaydedilir.</li>
+    <li>Başka bir belge için <strong>Yeni belge birleştir</strong> düğmesine bas.</li>
   </ol>
   <img src="docs/screenshot.png" alt="İki dosya eklenmiş uygulama: üstte tek ve çift sayfa yuvaları, altta dosya adı ve sayfaların yeni sırası">
   <p>Belgenin kapağı varsa ilk taranan sayfa odur. Kapağı içeren dosya, üzerinde çift numaralar yazsa bile <strong>Tek sayfalar</strong> yuvasına konur.</p>
@@ -65,6 +74,7 @@
     <dt>Dosyanın adına neden “(1)” eklendi?</dt>
     <dd>İndirme klasöründe aynı adda bir dosya vardır. Tarayıcı eskisinin üzerine yazmamak için numara ekler.</dd>
   </dl>
+  <footer>PDF Sayfa Birleştirici<!--version--></footer>
 </main>
 </body>
 </html>

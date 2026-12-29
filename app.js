@@ -21,6 +21,7 @@
   const slots = { odd: createSlot('odd'), even: createSlot('even') };
   const ui = {
     output: $('#output'), warning: $('#warning'), name: $('#name'), trim: $('#trim'),
+    steps: $('#steps'), hint: $('#hint'), restart: $('#restart'),
     merge: $('#merge'), status: $('#status'), preview: $('#preview'), swap: $('#swap'),
   };
   let refreshId = 0;
@@ -29,6 +30,39 @@
   function setStatus(text, isError = false) {
     ui.status.textContent = text;
     ui.status.classList.toggle('error', isError);
+  }
+
+  // --- Guidance: always tells the user the next thing to do ---
+
+  const HINTS = {
+    start: 'Belgenin 1, 3, 5… sayfalarını içeren PDF\'i “Tek sayfalar” kutusuna bırak veya kutuya tıklayıp seç. Belgenin kapağı varsa kapak bu dosyadadır.',
+    needOdd: 'Şimdi 1, 3, 5… sayfalarını içeren PDF\'i “Tek sayfalar” kutusuna ekle.',
+    needEven: 'Şimdi 2, 4, 6… sayfalarını içeren PDF\'i “Çift sayfalar” kutusuna ekle.',
+    check: 'Aşağıdaki küçük resimlerde sayfalar doğru sırada mı? Doğruysa “Birleştir ve indir” düğmesine bas. Çift sayfalar sondan başa geliyorsa o dosyanın “Ters sırada tarandı” kutusunu işaretle. Dosyalar karıştıysa “Yer değiştir” düğmesine bas.',
+    warning: 'Önce aşağıdaki uyarıyı oku. Yanlış dosya eklediysen doğrusunu üzerine bırak. Dosyalar doğruysa sırayı kontrol edip devam edebilirsin.',
+    done: 'PDF hazır. Tarayıcının indirme klasöründen açıp kontrol edebilirsin.',
+  };
+
+  function updateGuidance({ warning = false, done = false } = {}) {
+    const hasOdd = Boolean(slots.odd.data);
+    const hasEven = Boolean(slots.even.data);
+    const ready = hasOdd && hasEven;
+    const completed = [hasOdd, hasEven, done];
+    const current = completed.indexOf(false);
+    [...ui.steps.children].forEach((step, i) => {
+      step.classList.toggle('completed', completed[i]);
+      if (i === current) step.setAttribute('aria-current', 'step');
+      else step.removeAttribute('aria-current');
+    });
+    slots.odd.root.classList.toggle('next', current === 0);
+    slots.even.root.classList.toggle('next', current === 1);
+    let hint = 'start';
+    if (done) hint = 'done';
+    else if (ready) hint = warning ? 'warning' : 'check';
+    else if (hasOdd) hint = 'needEven';
+    else if (hasEven) hint = 'needOdd';
+    ui.hint.textContent = HINTS[hint];
+    ui.restart.hidden = !done;
   }
 
   // --- Slots ---
@@ -187,11 +221,13 @@
     ui.swap.disabled = !(slots.odd.data || slots.even.data);
     setStatus('');
     if (!ready) {
+      updateGuidance();
       observer.disconnect();
       ui.preview.replaceChildren();
       return;
     }
     const warnings = getWarnings();
+    updateGuidance({ warning: warnings.length > 0 });
     ui.warning.hidden = warnings.length === 0;
     ui.warning.textContent = warnings.join(' ');
     ui.merge.textContent = warnings.length ? 'Yine de birleştir' : 'Birleştir ve indir';
@@ -229,6 +265,7 @@
       const bytes = await mergePages(slots.odd.data.doc, slots.even.data.doc, order);
       download(bytes, fileName);
       setStatus(`${order.length} sayfa birleştirildi. “${fileName}” indirme klasörüne kaydediliyor.`);
+      updateGuidance({ done: true });
     } catch (error) {
       console.error(error);
       setStatus('Birleştirme tamamlanamadı. Dosyaları yeniden seçip tekrar dene.', true);
@@ -282,6 +319,16 @@
     drawSlot(odd);
     drawSlot(even);
     refresh();
+  });
+  ui.restart.addEventListener('click', () => {
+    for (const slot of Object.values(slots)) {
+      clearSlot(slot);
+      slot.reverse = false;
+      drawSlot(slot);
+    }
+    ui.trim.checked = false;
+    refresh();
+    $('input[type="file"]', slots.odd.root).focus();
   });
   ui.trim.addEventListener('change', refresh);
   ui.merge.addEventListener('click', merge);

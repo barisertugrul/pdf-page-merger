@@ -6,6 +6,8 @@
 <!-- Files never leave the computer: all network connections are blocked. -->
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
 <title>PDF Sayfa Birleştirici</title>
+<meta name="description" content="Tek ve çift sayfaları ayrı taranmış belgeyi doğru sırayla tek PDF'te birleştiren ücretsiz araç.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230b6b73' d='M4 3h14v20H4z'/%3E%3Cpath fill='%23e08a55' d='M14 9h14v20H14z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,7 +15,20 @@
   <header>
     <h1>PDF Sayfa Birleştirici</h1>
     <p>Tek ve çift sayfaları ayrı taranmış belgeyi sıraya dizip tek PDF yapar. Dosyalar bilgisayarından çıkmaz. <a href="guide.html" target="_blank">Kullanım kılavuzu</a></p>
+    <!--site-only
+    <p>İnternetsiz kullanmak istersen <a href="{{zipUrl}}" download>uygulamayı ZIP olarak indir</a>.</p>
+    site-only-->
   </header>
+
+  <section class="guidance" aria-label="Yapılacaklar">
+    <ol id="steps">
+      <li>Tek sayfaları ekle</li>
+      <li>Çift sayfaları ekle</li>
+      <li>Sırayı kontrol et ve indir</li>
+    </ol>
+    <p id="hint" role="status"></p>
+    <button type="button" id="restart" hidden>Yeni belge birleştir</button>
+  </section>
 
   <div class="slots">
     <section class="slot" data-slot="odd" aria-labelledby="odd-title">
@@ -58,6 +73,7 @@
     <h2>Yeni sıra</h2>
     <ol id="preview"></ol>
   </section>
+  <footer>Ücretsiz araç · <a href="LICENSE.txt">MIT lisansı</a><!--version--></footer>
 </main>
 <!-- Classic scripts: browsers refuse ES modules and workers on file:// pages. -->
 <script src="vendor/pdf-lib.min.js"></script>

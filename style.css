@@ -16,7 +16,22 @@ main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
 h1 { margin: 0; font-size: 28px; line-height: 1.2; }
 h2 { margin: 0 0 8px; font-size: 18px; }
 h2 small { color: var(--muted); font-weight: 400; }
-header p { margin: 6px 0 28px; color: var(--muted); }
+header { margin-bottom: 24px; }
+header p { margin: 6px 0 0; color: var(--muted); }
+footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
+
+.guidance { margin-bottom: 28px; }
+#steps { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 0; list-style: none; counter-reset: step; color: var(--muted); }
+#steps li { display: flex; align-items: center; gap: 8px; counter-increment: step; }
+#steps li::before {
+  content: counter(step); display: grid; place-items: center; width: 28px; height: 28px;
+  border: 2px solid var(--line); border-radius: 50%; font-size: 14px; font-weight: 600;
+}
+#steps li[aria-current] { color: var(--text); font-weight: 600; }
+#steps li[aria-current]::before { border-color: var(--text); background: var(--text); color: var(--bg); }
+#steps li.completed::before { content: "✓" / "tamamlandı"; border-color: var(--odd); color: var(--odd); }
+#hint { max-width: 75ch; min-height: 48px; margin: 14px 0 0; }
+#restart { margin-top: 8px; }
 button, input { font: inherit; }
 button { padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: inherit; cursor: pointer; }
 button:hover:not(:disabled) { border-color: var(--text); }
@@ -34,6 +49,7 @@ button:disabled { opacity: .5; cursor: default; }
 }
 .drop:hover, .slot.over .drop { border-color: var(--accent); }
 .slot.over .drop { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.slot.next .drop { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
 .slot.filled .drop { border-style: solid; border-color: var(--accent); }
 .drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .file-name { font-weight: 600; overflow-wrap: anywhere; }
