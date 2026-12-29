@@ -22,6 +22,12 @@ Ayrıntılı anlatım: `guide.html` (uygulamanın üst kısmından da açılır)
 
 Taramalar yeniden sıkıştırılmaz. Yer imleri ve form alanları gibi belge düzeyindeki bilgiler aktarılmaz.
 
+## Bilinen sınırlar
+
+- Chrome ve Edge'de denendi. Firefox'ta ve gerçek telefonda henüz denenmedi.
+- İşlem tarayıcı belleğinde yapılır, yüzlerce MB'lık dosyalar denenmedi.
+- Sonuç tarayıcının indirme klasörüne kaydedilir, kaynak dosyaların yanına değil.
+
 ## Test
 
 ```
@@ -87,6 +93,12 @@ Merges a document whose odd and even pages were scanned into two separate PDFs, 
 2. Drop the PDF with pages 1, 3, 5… on **Tek sayfalar** (odd pages) and the one with pages 2, 4, 6… on **Çift sayfalar** (even pages).
 3. If one file was scanned back to front, tick **Ters sırada tarandı** (scanned in reverse) under it.
 4. Check the preview and click **Birleştir ve indir** (merge and download).
+
+## Known limitations
+
+- Tested in Chrome and Edge. Not yet tested in Firefox or on a real phone.
+- Merging happens in browser memory; files of several hundred MB are untested.
+- The result goes to the browser's download folder, not next to the source files.
 
 ## Development
 
